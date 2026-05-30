@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My type 👀</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=Space+Grotesk:wght@300;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: #0d0d0d; color: white; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; cursor: none; }
+.cursor { position:fixed; width:40px; height:40px; pointer-events:none; z-index:99999; font-size:28px; transform:translate(-50%,-50%); }
+
+.s1 { min-height:100vh; background:linear-gradient(135deg,#006600,#bb0000,#000000); display:grid; place-items:center; position:relative; overflow:hidden; padding:2rem; }
+.s1-text { text-align:center; position:relative; z-index:2; }
+.s1 h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,18vw,14rem); line-height:0.9; color:white; text-shadow:8px 8px 0 #000; animation:wobble 2s ease-in-out infinite; }
+@keyframes wobble{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.04)}}
+.s1 .sub { font-family:'Pacifico',cursive; font-size:clamp(1.2rem,4vw,2.5rem); color:#ffbe0b; margin-top:1rem; animation:bounce2 1s ease infinite; }
+@keyframes bounce2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.kadi-badge { display:inline-block; background:#ffbe0b; color:#000; font-family:'Bebas Neue',sans-serif; font-size:clamp(.9rem,2.5vw,1.4rem); letter-spacing:.15em; padding:.4rem 1.2rem; border-radius:100px; margin-top:1.2rem; transform:rotate(-2deg); box-shadow:4px 4px 0 #000; }
+.sticker { position:absolute; font-size:4rem; animation:spin3d 6s linear infinite; pointer-events:none; }
+@keyframes spin3d{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero-float { position:absolute; object-fit:cover; }
+
+/* Kenya flag stripe accent */
+.flag-stripe { width:100%; height:6px; background:linear-gradient(90deg,#006600 33%,#bb0000 33%,#bb0000 66%,#000 66%); }
+
+.s2 { background:#111; padding:3rem 1rem; }
+.chaos-grid { display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:repeat(8,60px); gap:8px; max-width:1100px; margin:0 auto; }
+.chaos-grid .g1{grid-column:1/5;grid-row:1/5}
+.chaos-grid .g2{grid-column:5/9;grid-row:1/4}
+.chaos-grid .g3{grid-column:9/13;grid-row:1/6}
+.chaos-grid .g4{grid-column:1/4;grid-row:5/9}
+.chaos-grid .g5{grid-column:4/9;grid-row:4/9}
+.chaos-grid .g6{grid-column:9/13;grid-row:6/9}
+.chaos-grid img { width:100%; height:100%; object-fit:cover; border-radius:12px; transition:transform .3s,filter .3s; filter:saturate(1.2); }
+.chaos-grid img:hover { transform:scale(1.06) rotate(1deg); filter:saturate(1.6) brightness(1.1); }
+
+.s3 { background:white; padding:4rem 0; overflow:hidden; }
+.marquee-stack { display:flex; flex-direction:column; gap:0; }
+.marquee-row { display:flex; width:max-content; gap:2rem; padding:.6rem 0; align-items:center; }
+.marquee-row.left { animation:marLeft 12s linear infinite; }
+.marquee-row.right { animation:marRight 12s linear infinite; }
+@keyframes marLeft { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes marRight { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+.marquee-row span { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.8rem,5vw,4.5rem); font-weight:700; color:#111; white-space:nowrap; letter-spacing:.03em; line-height:1; transition:transform .25s ease; }
+.marquee-row span:hover { transform:scale(1.05); }
+.marquee-row span.outline { color:white; -webkit-text-stroke:2px #111; text-shadow:1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111; }
+
+.s4 { background:#0a0a1a; min-height:700px; position:relative; overflow:hidden; padding:2rem; }
+.s4 h2 { font-family:'Dancing Script',cursive; font-size:clamp(2.5rem,7vw,5rem); text-align:center; color:#ff006e; position:relative; z-index:2; padding-top:2rem; }
+.scattered { position:relative; min-height:600px; }
+.float-img { position:absolute; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.6); transition:transform .3s; }
+.float-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.float-img:hover { transform:scale(1.08) rotate(0deg) !important; z-index:10; }
+
+.s5 { background:linear-gradient(180deg,#006600 0%,#bb0000 50%,#000 100%); padding:4rem 1.5rem; }
+.s5 h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,8vw,6rem); text-align:center; margin-bottom:.5rem; }
+.s5 .s5-sub { text-align:center; font-family:'Pacifico',cursive; font-size:1.1rem; color:#ffbe0b; margin-bottom:2rem; }
+.fun-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; max-width:1000px; margin:0 auto; }
+.fun-card { background:rgba(0,0,0,.35); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.15); border-radius:20px; padding:2rem; transform:rotate(var(--r)); transition:transform .3s; }
+.fun-card:hover { transform:rotate(0deg) scale(1.04); }
+.fun-card .big-emoji { font-size:3rem; margin-bottom:1rem; }
+.fun-card .tag { display:inline-block; background:#ffbe0b; color:#000; font-family:'Bebas Neue',sans-serif; font-size:.75rem; letter-spacing:.12em; padding:.2rem .7rem; border-radius:100px; margin-bottom:.7rem; }
+.fun-card p { font-size:1rem; line-height:1.6; opacity:.9; }
+
+.s6 { background:#000; padding:3rem 0; overflow:hidden; }
+.strip-wrapper { overflow:hidden; width:100%; }
+.strip { display:flex; flex-direction:row; gap:12px; width:max-content; animation:stripScroll 25s linear infinite; padding:1rem 0; }
+@keyframes stripScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.strip img { height:300px; width:220px; object-fit:cover; border-radius:12px; flex-shrink:0; transition:filter .3s; }
+.strip img:hover { filter:saturate(1.5); }
+
+.s7 { background:#ffbe0b; padding:6rem 2rem; text-align:center; position:relative; overflow:hidden; }
+.s7 p { font-family:'Bebas Neue',sans-serif; font-size:clamp(4rem,12vw,10rem); line-height:.9; color:#000; position:relative; z-index:2; }
+.s7 p span { color:#bb0000; }
+.s7 .wantam-note { font-family:'Space Grotesk',sans-serif; font-size:clamp(1rem,2.5vw,1.6rem); color:#000; opacity:.7; margin-top:1.5rem; font-weight:700; position:relative; z-index:2; }
+.s7-bg { position:absolute; border-radius:50%; object-fit:cover; opacity:.15; }
+
+.s8 { background:#0d0d0d; padding:5rem 2rem; text-align:center; }
+.s8 h2 { font-family:'Pacifico',cursive; font-size:clamp(2rem,5vw,3.5rem); color:#ffbe0b; margin-bottom:2rem; }
+#magicBtn { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:.1em; padding:1.2rem 3rem; background:linear-gradient(135deg,#006600,#bb0000); color:white; border:none; border-radius:100px; cursor:pointer; transition:transform .2s,box-shadow .2s; box-shadow:0 8px 30px rgba(187,0,0,.4); }
+#magicBtn:hover { transform:scale(1.08) rotate(-2deg); box-shadow:0 15px 50px rgba(187,0,0,.6); }
+#magic-output { margin-top:2rem; font-family:'Dancing Script',cursive; font-size:clamp(1.5rem,4vw,3rem); color:#ffbe0b; min-height:3rem; transition:opacity .4s; }
+
+.s9 { background:#111; padding:3rem 1rem; }
+.collage { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:1100px; margin:0 auto; }
+.collage img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; transition:transform .3s,filter .3s; filter:saturate(.8); }
+.collage img:nth-child(3n){ aspect-ratio:1/1.4; }
+.collage img:nth-child(5n){ aspect-ratio:2/1; grid-column:span 2; }
+.collage img:hover { transform:scale(1.05); filter:saturate(1.4); }
+
+footer { background:#006600; text-align:center; padding:2rem; font-family:'Pacifico',cursive; font-size:1.5rem; color:white; border-top:6px solid #bb0000; }
+.conf { position:fixed; pointer-events:none; z-index:9999; font-size:1.5rem; animation:confDrop 1.5s ease forwards; }
+@keyframes confDrop{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(300px) rotate(720deg)}}
+
+/* Music Player */
+#musicPlayer { position:fixed; bottom:24px; right:24px; z-index:99998; display:flex; align-items:center; gap:12px; background:rgba(0,0,0,.85); backdrop-filter:blur(12px); border:1px solid rgba(255,190,11,.4); border-radius:100px; padding:10px 20px 10px 10px; box-shadow:0 8px 32px rgba(0,102,0,.4); }
+#musicBtn { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#006600,#bb0000); border:none; cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor">💋</div>
+<div class="flag-stripe"></div>
+
+<!-- S1 HERO — Kenya flag colors, Niko Kadi energy -->
+<div class="s1" id="s1">
+  <div class="sticker" style="top:5%;left:5%;font-size:5rem;">🔥</div>
+  <div class="sticker" style="top:10%;right:8%;animation-duration:4s;">✨</div>
+  <div class="sticker" style="bottom:10%;left:10%;animation-direction:reverse;font-size:3rem;">👑</div>
+  <div class="sticker" style="bottom:20%;right:5%;font-size:3.5rem;">🇰🇪</div>
+  <img id="hero1" class="hero-float" style="top:5%;right:15%;width:160px;height:160px;border-radius:50%;border:5px solid #ffbe0b;transform:rotate(5deg);box-shadow:0 10px 40px rgba(0,0,0,.4);" alt="">
+  <img id="hero2" class="hero-float" style="bottom:8%;left:12%;width:130px;height:180px;border-radius:20px;transform:rotate(-7deg);box-shadow:0 10px 40px rgba(0,0,0,.4);" alt="">
+  <img id="hero3" class="hero-float" style="top:60%;right:3%;width:100px;height:130px;border-radius:14px;transform:rotate(8deg);box-shadow:0 8px 30px rgba(0,0,0,.4);" alt="">
+  <div class="s1-text">
+    <h1>AFRICAN<br>QUEEN</h1>
+    <div class="sub">mpendwa wangu wa Kenya ❤️</div>
+    <div class="kadi-badge">🃏 NIKO KADI — NA WEWE NI KADI YANGU 🃏</div>
+  </div>
+</div>
+<div class="flag-stripe"></div>
+
+<!-- S2 CHAOS GRID -->
+<div class="s2">
+  <div class="chaos-grid">
+    <div class="g1"><img id="grid6" alt=""></div>
+    <div class="g2"><img id="grid2" alt=""></div>
+    <div class="g3"><img id="grid3" alt=""></div>
+    <div class="g4"><img id="grid4" alt=""></div>
+    <div class="g5"><img id="grid5" alt=""></div>
+    <div class="g6"><img id="grid1" alt=""></div>
+  </div>
+</div>
+
+<!-- S3 MARQUEE — political slang remixed as love language -->
+<div class="s3">
+  <div class="marquee-stack">
+    <div class="marquee-row left">
+      <span>AFRICAN QUEEN 🇰🇪</span>
+      <span class="outline">KUMI NA NNE SUPU 🔥</span>
+      <span>NIKO KADI NA WEWE ✨</span>
+      <span class="outline">FOREVER MY KIPENZI 👑</span>
+      <span>AFRICAN QUEEN 🇰🇪</span>
+      <span class="outline">KUMI NA NNE SUPU 🔥</span>
+      <span>NIKO KADI NA WEWE ✨</span>
+      <span class="outline">FOREVER MY KIPENZI 👑</span>
+    </div>
+    <div class="marquee-row right">
+      <span class="outline">WEWE NI BOTTOM UP YA MOYO WANGU 🤍</span>
+      <span>HI COUSIN — NAKUPENDA 🌺</span>
+      <span class="outline">NOT WANTAM — FOREVER 💫</span>
+      <span>TUKO KADI PAMOJA ❤️</span>
+      <span class="outline">WEWE NI BOTTOM UP YA MOYO WANGU 🤍</span>
+      <span>HI COUSIN — NAKUPENDA 🌺</span>
+      <span class="outline">NOT WANTAM — FOREVER 💫</span>
+      <span>TUKO KADI PAMOJA ❤️</span>
+    </div>
+  </div>
+</div>
+
+<!-- S4 SCATTERED -->
+<div class="s4">
+  <h2>a little appreciation for my African Queen ❤️</h2>
+  <div class="scattered" id="scattered"></div>
+</div>
+
+<!-- S5 CARDS — political terms remixed as love compliments -->
+<div class="s5">
+  <h2>MANIFESTO YA MOYO WANGU 🇰🇪</h2>
+  <p class="s5-sub">my official declaration — valid beyond 2027 🗳️</p>
+  <div class="fun-grid">
+    <div class="fun-card" style="--r:-3deg">
+      <div class="tag">NIKO KADI</div>
+      <div class="big-emoji">👑</div>
+      <p>I'm holding the winning card — and that card is you. Kumi na nne supu, above everyone else.</p>
+    </div>
+    <div class="fun-card" style="--r:2deg">
+      <div class="tag">NOT WANTAM</div>
+      <div class="big-emoji">♾️</div>
+      <p>This love is not wantam. No one-term energy here — this is a lifetime manifesto, ratified and sealed.</p>
+    </div>
+    <div class="fun-card" style="--r:-1deg">
+      <div class="tag">BOTTOM UP</div>
+      <div class="big-emoji">🌱</div>
+      <p>You built yourself from the bottom up — and everything you've become is genuinely kumi na nne bora.</p>
+    </div>
+    <div class="fun-card" style="--r:4deg">
+      <div class="tag">TUKO KADI</div>
+      <div class="big-emoji">🃏</div>
+      <p>Tuko kadi pamoja. We're both holding winning cards. That's the coalition nobody saw coming. 🇰🇪</p>
+    </div>
+    <div class="fun-card" style="--r:-2deg">
+      <div class="tag">HI COUSINS</div>
+      <div class="big-emoji">🌹</div>
+      <p>You feel like home — like family, like Kenya herself. Wherever you are, that's where I want to be.</p>
+    </div>
+    <div class="fun-card" style="--r:1deg">
+      <div class="tag">AROO 🎵</div>
+      <div class="big-emoji">🫶</div>
+      <p>Aroo — present. Accounted for. Fully here for you, mpendwa. Now and always. Hii ni manifesto yangu.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S6 STRIP -->
+<div class="s6">
+  <div class="strip-wrapper">
+    <div class="strip" id="strip"></div>
+  </div>
+</div>
+
+<!-- S7 BIG TEXT — wantam joke lands here -->
+<div class="s7">
+  <img id="s7bg1" class="s7-bg" style="width:350px;height:350px;top:-50px;right:-50px;" alt="">
+  <img id="s7bg2" class="s7-bg" style="width:250px;height:250px;bottom:-30px;left:5%;" alt="">
+  <img id="s7float" style="position:absolute;top:10%;left:3%;width:120px;height:150px;object-fit:cover;border-radius:18px;transform:rotate(-10deg);opacity:.5;" alt="">
+  <p>SHE'S<br>AN AFRICAN<br>QUEEN<br>
+    <span>KUMI NA NNE SUPU ❤️</span>
+  </p>
+  <p class="wantam-note">na hii si wantam — this is forever 🇰🇪</p>
+</div>
+
+<!-- S8 BUTTON -->
+<div class="s8">
+  <h2>manifesto ya mwisho ❤️</h2>
+  <img id="s8portrait" style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin:0 auto 1.5rem;border:3px solid #ffbe0b;display:block;" alt="">
+  <div style="display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;">
+    <img id="s8left" style="width:80px;height:100px;object-fit:cover;border-radius:12px;transform:rotate(-8deg);opacity:.7;" alt="">
+    <button id="magicBtn" onclick="doMagic()">🃏 FUNGUA HAPA</button>
+    <img id="s8right" style="width:80px;height:100px;object-fit:cover;border-radius:12px;transform:rotate(8deg);opacity:.7;" alt="">
+  </div>
+  <div id="magic-output"></div>
+</div>
+
+<!-- S9 COLLAGE -->
+<div class="s9">
+  <div class="collage" id="collage"></div>
+</div>
+
+<footer>niko kadi — na kadi yangu ni wewe 💋🔥🇰🇪</footer>
+
+<!-- Floating Music Player -->
+<div id="musicPlayer">
+  <button onclick="toggleMusic()" id="musicBtn">▶️</button>
+  <div style="line-height:1.2;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:.75rem;color:#ffbe0b;letter-spacing:.1em;">NOW PLAYING</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:.8rem;color:white;white-space:nowrap;">African Queen — 2Face 🇳🇬❤️🇰🇪</div>
+  </div>
+</div>
+
+<iframe id="ytMusic"
+  src="https://www.youtube.com/embed/_A0fWBHu9pM?enablejsapi=1&autoplay=0&loop=1&playlist=_A0fWBHu9pM"
+  style="display:none"
+  allow="autoplay">
+</iframe>
+
+<script>
+  const images = [
+    "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1549366021-9f761d450615?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1465379944081-7f47de8d74ac?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1527169402691-a7f44d7a4d69?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1549366021-9f761d450615?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80&fit=crop",
+  ];
+
+  const set = (id, idx) => { const el = document.getElementById(id); if (el) el.src = images[idx % images.length]; };
+
+  set('hero1', 0); set('hero2', 1); set('hero3', 2);
+  set('grid1', 3); set('grid2', 4); set('grid3', 1);
+  set('grid4', 0); set('grid5', 6); set('grid6', 7);
+
+  const scatterConfig = [
+    { idx:4,  w:200, h:260, top:30,  left:'5%',  rot:-6 },
+    { idx:9,  w:280, h:200, top:20,  left:'30%', rot: 3 },
+    { idx:10, w:180, h:240, top:60,  right:'8%', rot:-4 },
+    { idx:11, w:240, h:180, top:280, left:'15%', rot: 5 },
+    { idx:2,  w:200, h:220, top:250, left:'50%', rot:-2 },
+    { idx:3,  w:160, h:200, top:320, right:'5%', rot: 7 },
+  ];
+  const scatteredEl = document.getElementById('scattered');
+  scatterConfig.forEach(c => {
+    const wrap = document.createElement('div');
+    wrap.className = 'float-img';
+    wrap.style.cssText = `width:${c.w}px;height:${c.h}px;top:${c.top}px;${c.left?'left:'+c.left:'right:'+c.right};transform:rotate(${c.rot}deg);`;
+    const img = document.createElement('img');
+    img.src = images[c.idx % images.length];
+    img.alt = '';
+    wrap.appendChild(img);
+    scatteredEl.appendChild(wrap);
+  });
+
+  const stripEl = document.getElementById('strip');
+  const stripIdxs = [14, 15, 2, 16, 1, 4, 17, 3];
+  [...stripIdxs, ...stripIdxs].forEach(idx => {
+    const img = document.createElement('img');
+    img.src = images[idx]; img.alt = '';
+    stripEl.appendChild(img);
+  });
+
+  set('s7bg1', 6); set('s7bg2', 8); set('s7float', 12);
+  set('s8portrait', 0); set('s8left', 11); set('s8right', 6);
+
+  const collageEl = document.getElementById('collage');
+  [8,11,12,9,2,0,17,14,10,1,3,5].forEach(idx => {
+    const img = document.createElement('img');
+    img.src = images[idx]; img.alt = '';
+    collageEl.appendChild(img);
+  });
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorEmojis = ['💋','✨','👑','🔥','💅','🇰🇪','🃏'];
+  let ci = 0;
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  setInterval(() => { cursor.textContent = cursorEmojis[ci++ % cursorEmojis.length]; }, 800);
+
+  // Magic button — all Kenyan slang energy
+  const messages = [
+    "niko kadi — na kadi yangu ni wewe tu 🃏❤️",
+    "kumi na nne supu? that's you babe, no contest 🔥👑",
+    "wantam? hapana. this love has no term limits 🇰🇪♾️",
+    "wewe ni bottom up ya moyo wangu — you built me up 💚",
+    "girl the AUDACITY of your aura — hi cousin, nakupenda 😤🌺",
+    "tuko kadi pamoja. winning team. undefeated. 🃏✨",
+    "nairobi built you different and it absolutely shows 🏙️💅",
+    "manifesto yangu iko wazi — wewe ndio agenda namba moja 📋❤️",
+    "aroo 🎵 — present and fully accounted for, kipenzi 🫶",
+    "your future self is already proud of you mpendwa ✨🇰🇪",
+  ];
+  let mi = 0;
+  function doMagic() {
+    const el = document.getElementById('magic-output');
+    el.style.opacity = '0';
+    const emojis = ['🔥','💋','✨','👑','🇰🇪','🃏','💖','🎉'];
+    for (let i = 0; i < 50; i++) {
+      const d = document.createElement('div');
+      d.className = 'conf';
+      d.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      d.style.left = (10 + Math.random() * 80) + 'vw';
+      d.style.top  = '50vh';
+      d.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 2000);
+    }
+    setTimeout(() => {
+      el.textContent = messages[mi++ % messages.length];
+      el.style.opacity = '1';
+    }, 300);
+  }
+
+  // Music
+  let playing = false;
+  function toggleMusic() {
+    const frame = document.getElementById('ytMusic');
+    const btn = document.getElementById('musicBtn');
+    if (!playing) {
+      frame.src = "https://www.youtube.com/embed/_A0fWBHu9pM?autoplay=1&loop=1&playlist=_A0fWBHu9pM";
+      btn.textContent = '⏸️';
+      playing = true;
+    } else {
+      frame.src = "https://www.youtube.com/embed/_A0fWBHu9pM?autoplay=0";
+      btn.textContent = '▶️';
+      playing = false;
+    }
+  }
+  document.addEventListener('click', () => {
+    if (!playing) toggleMusic();
+  }, { once: true });
+</script>
+</body>
+</html>
